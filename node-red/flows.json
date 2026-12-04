@@ -32,9 +32,36 @@
         "env": []
     },
     {
+        "id": "a70cee12ebb0095b",
+        "type": "tab",
+        "label": "Tài khoản",
+        "disabled": false,
+        "info": "[sfweb] Bảo – ID 9: đăng ký, đăng nhập (mật khẩu băm scrypt + salt, lưu MongoDB collection users), ẩn/hiện trang theo phiên.",
+        "env": [],
+        "className": "sfweb"
+    },
+    {
+        "id": "c0e8cc2e8ce64fe2",
+        "type": "tab",
+        "label": "Lịch sử",
+        "disabled": false,
+        "info": "[sfweb] Bảo – ID 7: lấy dữ liệu từ MongoDB Atlas theo khoảng thời gian, vẽ biểu đồ khói, nhiệt độ, độ ẩm.",
+        "env": [],
+        "className": "sfweb"
+    },
+    {
+        "id": "4be624f9bbcdde7b",
+        "type": "tab",
+        "label": "AI dự đoán",
+        "disabled": false,
+        "info": "[sfweb] ID 10 (phần của Thu, bản nền): hồi quy tuyến tính dự đoán 10 phút tới + z-score phát hiện bất thường, tổng hợp mức nguy cơ.",
+        "env": [],
+        "className": "sfweb"
+    },
+    {
         "id": "994e6342ed320056",
         "type": "ui-base",
-        "name": "My Dashboard",
+        "name": "SmartFire",
         "path": "/dashboard",
         "appIcon": "",
         "includeClientData": true,
@@ -73,10 +100,10 @@
     {
         "id": "f68e9d9525b26240",
         "type": "ui-page",
-        "name": "Dashboard",
+        "name": "Giám sát",
         "ui": "994e6342ed320056",
         "path": "/dashboard",
-        "icon": "home",
+        "icon": "monitor-dashboard",
         "layout": "grid",
         "theme": "d54308d10463a179",
         "breakpoints": [
@@ -104,7 +131,7 @@
         "tabs": [],
         "order": 1,
         "className": "",
-        "visible": "true",
+        "visible": "false",
         "disabled": "false"
     },
     {
@@ -1173,5 +1200,1382 @@
             "@flowfuse/node-red-dashboard": "1.35.0",
             "node-red-contrib-mongodb4": "3.4.0"
         }
+    },
+    {
+        "id": "63801d8ab8916d5d",
+        "type": "ui-page",
+        "name": "Đăng nhập",
+        "ui": "994e6342ed320056",
+        "path": "/login",
+        "icon": "login",
+        "layout": "grid",
+        "theme": "d54308d10463a179",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 0,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false"
+    },
+    {
+        "id": "c89ec50341343541",
+        "type": "ui-page",
+        "name": "Lịch sử",
+        "ui": "994e6342ed320056",
+        "path": "/history",
+        "icon": "chart-line",
+        "layout": "grid",
+        "theme": "d54308d10463a179",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 2,
+        "className": "sfweb",
+        "visible": "false",
+        "disabled": "false"
+    },
+    {
+        "id": "49144f9b9605e76d",
+        "type": "ui-page",
+        "name": "AI dự đoán",
+        "ui": "994e6342ed320056",
+        "path": "/ai",
+        "icon": "brain",
+        "layout": "grid",
+        "theme": "d54308d10463a179",
+        "breakpoints": [
+            {
+                "name": "Default",
+                "px": "0",
+                "cols": "3"
+            },
+            {
+                "name": "Tablet",
+                "px": "576",
+                "cols": "6"
+            },
+            {
+                "name": "Small Desktop",
+                "px": "768",
+                "cols": "9"
+            },
+            {
+                "name": "Desktop",
+                "px": "1024",
+                "cols": "12"
+            }
+        ],
+        "tabs": [],
+        "order": 3,
+        "className": "sfweb",
+        "visible": "false",
+        "disabled": "false"
+    },
+    {
+        "id": "ebca7eb17b818881",
+        "type": "ui-group",
+        "name": "Đăng nhập",
+        "page": "63801d8ab8916d5d",
+        "width": 6,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "2a2e559918f6a11b",
+        "type": "ui-group",
+        "name": "Tạo tài khoản",
+        "page": "63801d8ab8916d5d",
+        "width": 6,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "78b0e68d0f8162d1",
+        "type": "ui-group",
+        "name": "Tài khoản",
+        "page": "f68e9d9525b26240",
+        "width": 12,
+        "height": 1,
+        "order": 0,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d360630d36a761cb",
+        "type": "ui-group",
+        "name": "Tài khoản",
+        "page": "c89ec50341343541",
+        "width": 12,
+        "height": 1,
+        "order": 0,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "0dff295edd5eb434",
+        "type": "ui-group",
+        "name": "Tài khoản",
+        "page": "49144f9b9605e76d",
+        "width": 12,
+        "height": 1,
+        "order": 0,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "c0009e7b96447c96",
+        "type": "ui-group",
+        "name": "Lịch sử dữ liệu (ID 7)",
+        "page": "c89ec50341343541",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "d7f9b4204851886c",
+        "type": "ui-group",
+        "name": "Mức nguy cơ cháy (ID 10)",
+        "page": "49144f9b9605e76d",
+        "width": 12,
+        "height": 1,
+        "order": 1,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "37023fdf8b179162",
+        "type": "ui-group",
+        "name": "Thực tế và dự đoán",
+        "page": "49144f9b9605e76d",
+        "width": 12,
+        "height": 1,
+        "order": 2,
+        "showTitle": true,
+        "className": "sfweb",
+        "visible": "true",
+        "disabled": "false",
+        "groupType": "default",
+        "keepLoaded": false,
+        "tab": ""
+    },
+    {
+        "id": "dba4a96bc90ba186",
+        "type": "ui-control",
+        "z": "a70cee12ebb0095b",
+        "name": "Điều khiển trang",
+        "ui": "994e6342ed320056",
+        "events": "all",
+        "x": 700,
+        "y": 80,
+        "wires": [
+            [
+                "e4f26dedcf201e6c"
+            ]
+        ]
+    },
+    {
+        "id": "e4f26dedcf201e6c",
+        "type": "function",
+        "z": "a70cee12ebb0095b",
+        "name": "Bảo vệ trang",
+        "func": "// Phiên đăng nhập lưu theo trình duyệt (clientId), mất khi khởi động lại Node-RED\nconst APP_PAGES = [\"Giám sát\", \"Lịch sử\", \"AI dự đoán\"];\nfunction clientKey(m) { return (m._client && (m._client.clientId || m._client.socketId)) || ''; }\n\n// connect: trình duyệt vừa mở/tải lại; change: người dùng chuyển trang\nconst key = clientKey(msg);\nconst sessions = flow.get('sessions') || {};\nconst logged = !!sessions[key];\nconst c = msg._client;\nif (msg.payload === 'connect') {\n    if (logged) {\n        return [[{ payload: { pages: { show: APP_PAGES, hide: ['Đăng nhập'] } }, _client: c }]];\n    }\n    return [[{ payload: { pages: { show: ['Đăng nhập'], hide: APP_PAGES } }, _client: c },\n             { payload: { page: 'Đăng nhập' }, _client: c }]];\n}\nif (msg.payload === 'change' && !logged && msg.name !== 'Đăng nhập') {\n    return [[{ payload: { page: 'Đăng nhập' }, _client: c }]];\n}\nreturn null;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 920,
+        "y": 80,
+        "wires": [
+            [
+                "dba4a96bc90ba186"
+            ]
+        ]
+    },
+    {
+        "id": "30ee188ba5328ebc",
+        "type": "ui-form",
+        "z": "a70cee12ebb0095b",
+        "name": "Form đăng nhập",
+        "group": "ebca7eb17b818881",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Tên đăng nhập",
+                "key": "username",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "username": "",
+            "password": ""
+        },
+        "payload": "",
+        "submit": "Đăng nhập",
+        "cancel": "Xóa",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 150,
+        "y": 180,
+        "wires": [
+            [
+                "fbe4ebc6e199eb3e"
+            ]
+        ]
+    },
+    {
+        "id": "fbe4ebc6e199eb3e",
+        "type": "function",
+        "z": "a70cee12ebb0095b",
+        "name": "Tìm user",
+        "func": "// Tìm tài khoản theo tên đăng nhập\nconst u = String(msg.payload.username || '').trim();\nmsg.login = { username: u, password: String(msg.payload.password || '') };\nmsg.collection = 'users';\nmsg.operation = 'findOne';\nmsg.payload = [{ username: u }];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 180,
+        "wires": [
+            [
+                "e4725de56ca1b1ac"
+            ]
+        ]
+    },
+    {
+        "id": "e4725de56ca1b1ac",
+        "type": "mongodb4",
+        "z": "a70cee12ebb0095b",
+        "clientNode": "62d3f76681851fe1",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "users.findOne",
+        "x": 560,
+        "y": 180,
+        "wires": [
+            [
+                "1615dbe29ca8faf3"
+            ]
+        ]
+    },
+    {
+        "id": "1615dbe29ca8faf3",
+        "type": "function",
+        "z": "a70cee12ebb0095b",
+        "name": "So mật khẩu",
+        "func": "// Phiên đăng nhập lưu theo trình duyệt (clientId), mất khi khởi động lại Node-RED\nconst APP_PAGES = [\"Giám sát\", \"Lịch sử\", \"AI dự đoán\"];\nfunction clientKey(m) { return (m._client && (m._client.clientId || m._client.socketId)) || ''; }\n\n// Băm mật khẩu vừa nhập bằng salt đã lưu rồi so với hash trong database\nconst user = msg.payload;\nconst c = msg._client;\nlet ok = false;\nif (user && user.salt && user.hash) {\n    const h = crypto.scryptSync(msg.login.password, user.salt, 32);\n    const saved = Buffer.from(user.hash, 'hex');\n    ok = saved.length === h.length && crypto.timingSafeEqual(saved, h);\n}\nif (!ok) {\n    return [null, { payload: 'Sai tên đăng nhập hoặc mật khẩu.', _client: c }];\n}\nconst sessions = flow.get('sessions') || {};\nsessions[clientKey(msg)] = { username: user.username, at: Date.now() };\nflow.set('sessions', sessions);\nreturn [\n    [{ payload: { pages: { show: APP_PAGES, hide: ['Đăng nhập'] } }, _client: c },\n     { payload: { page: 'Giám sát' }, _client: c }],\n    { payload: 'Xin chào ' + user.username + '!', _client: c }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 760,
+        "y": 180,
+        "wires": [
+            [
+                "dba4a96bc90ba186"
+            ],
+            [
+                "ff9ed32469c886cf"
+            ]
+        ]
+    },
+    {
+        "id": "5ef729d60dfa3753",
+        "type": "ui-form",
+        "z": "a70cee12ebb0095b",
+        "name": "Form đăng ký",
+        "group": "2a2e559918f6a11b",
+        "label": "",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "options": [
+            {
+                "label": "Tên đăng nhập (chữ, số, _ ; tối thiểu 4 ký tự)",
+                "key": "username",
+                "type": "text",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Mật khẩu (tối thiểu 6 ký tự)",
+                "key": "password",
+                "type": "password",
+                "required": true,
+                "rows": null
+            },
+            {
+                "label": "Nhập lại mật khẩu",
+                "key": "password2",
+                "type": "password",
+                "required": true,
+                "rows": null
+            }
+        ],
+        "formValue": {
+            "username": "",
+            "password": "",
+            "password2": ""
+        },
+        "payload": "",
+        "submit": "Tạo tài khoản",
+        "cancel": "Xóa",
+        "resetOnSubmit": true,
+        "topic": "topic",
+        "topicType": "msg",
+        "splitLayout": "",
+        "className": "",
+        "passthru": false,
+        "dropdownOptions": [],
+        "x": 150,
+        "y": 300,
+        "wires": [
+            [
+                "c261ae2817f14b3b"
+            ]
+        ]
+    },
+    {
+        "id": "c261ae2817f14b3b",
+        "type": "function",
+        "z": "a70cee12ebb0095b",
+        "name": "Kiểm tra đăng ký",
+        "func": "// Kiểm tra dữ liệu nhập, rồi xem tên đã có ai dùng chưa\nconst u = String(msg.payload.username || '').trim();\nconst p = String(msg.payload.password || '');\nconst p2 = String(msg.payload.password2 || '');\nconst c = msg._client;\nlet err = '';\nif (!/^[A-Za-z0-9_]{4,32}$/.test(u)) err = 'Tên đăng nhập 4–32 ký tự, chỉ gồm chữ không dấu, số và dấu _.';\nelse if (p.length < 6) err = 'Mật khẩu cần tối thiểu 6 ký tự.';\nelse if (p !== p2) err = 'Mật khẩu nhập lại không khớp.';\nif (err) return [null, { payload: err, _client: c }];\nmsg.reg = { username: u, password: p };\nmsg.collection = 'users';\nmsg.operation = 'findOne';\nmsg.payload = [{ username: u }];\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 370,
+        "y": 300,
+        "wires": [
+            [
+                "2ce84a7b1a1929a5"
+            ],
+            [
+                "ff9ed32469c886cf"
+            ]
+        ]
+    },
+    {
+        "id": "2ce84a7b1a1929a5",
+        "type": "mongodb4",
+        "z": "a70cee12ebb0095b",
+        "clientNode": "62d3f76681851fe1",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "users.findOne",
+        "x": 580,
+        "y": 280,
+        "wires": [
+            [
+                "881abf5cd6b979e7"
+            ]
+        ]
+    },
+    {
+        "id": "881abf5cd6b979e7",
+        "type": "function",
+        "z": "a70cee12ebb0095b",
+        "name": "Băm mật khẩu",
+        "func": "// Tên chưa tồn tại thì tạo salt ngẫu nhiên và băm mật khẩu (scrypt), không lưu mật khẩu gốc\nconst c = msg._client;\nif (msg.payload) return [null, { payload: 'Tên đăng nhập đã tồn tại, hãy chọn tên khác.', _client: c }];\nconst salt = crypto.randomBytes(16).toString('hex');\nconst hash = crypto.scryptSync(msg.reg.password, salt, 32).toString('hex');\nmsg.operation = 'insertOne';\nmsg.collection = 'users';\nmsg.payload = [{ username: msg.reg.username, salt: salt, hash: hash, createdAt: new Date() }];\ndelete msg.reg;\nreturn [msg, null];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [
+            {
+                "var": "crypto",
+                "module": "crypto"
+            }
+        ],
+        "x": 780,
+        "y": 280,
+        "wires": [
+            [
+                "71a5a3755e6707a7"
+            ],
+            [
+                "ff9ed32469c886cf"
+            ]
+        ]
+    },
+    {
+        "id": "71a5a3755e6707a7",
+        "type": "mongodb4",
+        "z": "a70cee12ebb0095b",
+        "clientNode": "62d3f76681851fe1",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "users.insertOne",
+        "x": 990,
+        "y": 260,
+        "wires": [
+            [
+                "d44c5a334463849b"
+            ]
+        ]
+    },
+    {
+        "id": "d44c5a334463849b",
+        "type": "function",
+        "z": "a70cee12ebb0095b",
+        "name": "Báo tạo xong",
+        "func": "return { payload: 'Tạo tài khoản thành công. Hãy đăng nhập.', _client: msg._client };",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 1180,
+        "y": 260,
+        "wires": [
+            [
+                "ff9ed32469c886cf"
+            ]
+        ]
+    },
+    {
+        "id": "7de65b49aff11974",
+        "type": "ui-button",
+        "z": "a70cee12ebb0095b",
+        "group": "78b0e68d0f8162d1",
+        "name": "Đăng xuất",
+        "label": "Đăng xuất",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 420,
+        "wires": [
+            [
+                "fed264543f605f31"
+            ]
+        ]
+    },
+    {
+        "id": "ae33da222a473a89",
+        "type": "ui-button",
+        "z": "a70cee12ebb0095b",
+        "group": "d360630d36a761cb",
+        "name": "Đăng xuất",
+        "label": "Đăng xuất",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 460,
+        "wires": [
+            [
+                "fed264543f605f31"
+            ]
+        ]
+    },
+    {
+        "id": "415548413593cf0f",
+        "type": "ui-button",
+        "z": "a70cee12ebb0095b",
+        "group": "0dff295edd5eb434",
+        "name": "Đăng xuất",
+        "label": "Đăng xuất",
+        "order": 1,
+        "width": 0,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 150,
+        "y": 500,
+        "wires": [
+            [
+                "fed264543f605f31"
+            ]
+        ]
+    },
+    {
+        "id": "fed264543f605f31",
+        "type": "function",
+        "z": "a70cee12ebb0095b",
+        "name": "Đăng xuất",
+        "func": "// Phiên đăng nhập lưu theo trình duyệt (clientId), mất khi khởi động lại Node-RED\nconst APP_PAGES = [\"Giám sát\", \"Lịch sử\", \"AI dự đoán\"];\nfunction clientKey(m) { return (m._client && (m._client.clientId || m._client.socketId)) || ''; }\n\nconst sessions = flow.get('sessions') || {};\ndelete sessions[clientKey(msg)];\nflow.set('sessions', sessions);\nconst c = msg._client;\nreturn [\n    [{ payload: { pages: { show: ['Đăng nhập'], hide: APP_PAGES } }, _client: c },\n     { payload: { page: 'Đăng nhập' }, _client: c }],\n    { payload: 'Đã đăng xuất.', _client: c }\n];",
+        "outputs": 2,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 380,
+        "y": 460,
+        "wires": [
+            [
+                "dba4a96bc90ba186"
+            ],
+            [
+                "ff9ed32469c886cf"
+            ]
+        ]
+    },
+    {
+        "id": "ff9ed32469c886cf",
+        "type": "ui-notification",
+        "z": "a70cee12ebb0095b",
+        "ui": "994e6342ed320056",
+        "position": "top right",
+        "colorDefault": true,
+        "color": null,
+        "displayTime": "3",
+        "showCountdown": true,
+        "outputs": 1,
+        "allowDismiss": true,
+        "dismissText": "Đóng",
+        "allowConfirm": false,
+        "confirmText": "OK",
+        "raw": false,
+        "className": "",
+        "name": "Thông báo",
+        "x": 1180,
+        "y": 340,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "547555fdf38e07f0",
+        "type": "ui-dropdown",
+        "z": "c0e8cc2e8ce64fe2",
+        "group": "c0009e7b96447c96",
+        "name": "Khoảng thời gian",
+        "label": "Khoảng thời gian",
+        "tooltip": "",
+        "order": 1,
+        "width": 4,
+        "height": 1,
+        "passthru": false,
+        "multiple": false,
+        "chips": false,
+        "clearable": false,
+        "options": [
+            {
+                "label": "1 giờ qua",
+                "value": "1",
+                "type": "str"
+            },
+            {
+                "label": "6 giờ qua",
+                "value": "6",
+                "type": "str"
+            },
+            {
+                "label": "24 giờ qua",
+                "value": "24",
+                "type": "str"
+            }
+        ],
+        "payload": "",
+        "topic": "range",
+        "topicType": "str",
+        "className": "",
+        "typeIsComboBox": true,
+        "msgTrigger": "onChange",
+        "x": 150,
+        "y": 80,
+        "wires": [
+            [
+                "065d106dc423a359"
+            ]
+        ]
+    },
+    {
+        "id": "eed928d3c73dedf6",
+        "type": "ui-button",
+        "z": "c0e8cc2e8ce64fe2",
+        "group": "c0009e7b96447c96",
+        "name": "Tải lại",
+        "label": "Tải lại",
+        "order": 2,
+        "width": 2,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "reload",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 130,
+        "y": 140,
+        "wires": [
+            [
+                "065d106dc423a359"
+            ]
+        ]
+    },
+    {
+        "id": "fbdf55a40a1052bf",
+        "type": "ui-text",
+        "z": "c0e8cc2e8ce64fe2",
+        "group": "c0009e7b96447c96",
+        "order": 3,
+        "width": 6,
+        "height": 0,
+        "name": "Dữ liệu",
+        "label": "Dữ liệu",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 960,
+        "y": 300,
+        "wires": []
+    },
+    {
+        "id": "065d106dc423a359",
+        "type": "function",
+        "z": "c0e8cc2e8ce64fe2",
+        "name": "Tạo truy vấn",
+        "func": "// Lấy dữ liệu trong khoảng thời gian đã chọn từ MongoDB Atlas\nconst COLLECTION = 'sensor_logs_test';   // collection tab Cloud đang ghi\nif (msg.topic === 'range') flow.set('hours', Number(msg.payload) || 1);\nconst hours = flow.get('hours') || 1;\nmsg.collection = COLLECTION;\nmsg.operation = 'find';\nmsg.payload = [\n    { ts: { $gte: new Date(Date.now() - hours * 3600 * 1000) } },\n    { sort: { ts: 1 }, projection: { _id: 0 } }\n];\nmsg.hours = hours;\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 110,
+        "wires": [
+            [
+                "7974d2a7047d1c1a"
+            ]
+        ]
+    },
+    {
+        "id": "7974d2a7047d1c1a",
+        "type": "mongodb4",
+        "z": "c0e8cc2e8ce64fe2",
+        "clientNode": "62d3f76681851fe1",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "find",
+        "x": 560,
+        "y": 110,
+        "wires": [
+            [
+                "66980f04ced565c0"
+            ]
+        ]
+    },
+    {
+        "id": "66980f04ced565c0",
+        "type": "function",
+        "z": "c0e8cc2e8ce64fe2",
+        "name": "Tách 3 biểu đồ",
+        "func": "// Gom điểm theo khoảng (tối đa ~240 điểm mỗi đường) để biểu đồ không nặng\nconst docs = Array.isArray(msg.payload) ? msg.payload : [];\nconst hours = msg.hours || 1;\nconst bucketMs = Math.max(5000, Math.round(hours * 3600 * 1000 / 240));\nfunction series(list, field, name) {\n    const buckets = new Map();\n    for (const d of list) {\n        const v = Number(d[field]);\n        if (!isFinite(v)) continue;\n        const t = new Date(d.ts).getTime();\n        const k = Math.floor(t / bucketMs) * bucketMs;\n        const b = buckets.get(k) || { sum: 0, n: 0 };\n        b.sum += v; b.n++;\n        buckets.set(k, b);\n    }\n    return [...buckets.entries()].sort((a, b) => a[0] - b[0])\n        .map(([x, b]) => ({ x: x, y: Math.round(b.sum / b.n * 10) / 10, series: name }));\n}\nconst smoke = docs.filter(d => d.type === 'smoke');\nconst dht = docs.filter(d => d.type === 'dht');\nconst now = new Date().toLocaleTimeString('vi-VN');\nreturn [\n    { payload: series(smoke, 'mv', 'Khói (mV)') },\n    { payload: series(dht, 't', 'Nhiệt độ (°C)') },\n    { payload: series(dht, 'h', 'Độ ẩm (%)') },\n    { payload: `${hours} giờ qua: ${smoke.length} bản ghi khói, ${dht.length} bản ghi nhiệt/ẩm · tải lúc ${now}` }\n];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 760,
+        "y": 110,
+        "wires": [
+            [
+                "9c1b968a9f0f2e1d"
+            ],
+            [
+                "03ac8e21b07cc70e"
+            ],
+            [
+                "bcf19b75bb8d1e92"
+            ],
+            [
+                "fbdf55a40a1052bf"
+            ]
+        ]
+    },
+    {
+        "id": "9c1b968a9f0f2e1d",
+        "type": "ui-chart",
+        "z": "c0e8cc2e8ce64fe2",
+        "group": "c0009e7b96447c96",
+        "name": "Nồng độ khói (mV)",
+        "label": "Nồng độ khói (mV)",
+        "order": 4,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Thời gian",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "mV",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#1D4ED8"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 12,
+        "height": 6,
+        "className": "",
+        "interpolation": "linear",
+        "x": 980,
+        "y": 60,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "03ac8e21b07cc70e",
+        "type": "ui-chart",
+        "z": "c0e8cc2e8ce64fe2",
+        "group": "c0009e7b96447c96",
+        "name": "Nhiệt độ (°C)",
+        "label": "Nhiệt độ (°C)",
+        "order": 5,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Thời gian",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#DC6803"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 12,
+        "height": 6,
+        "className": "",
+        "interpolation": "linear",
+        "x": 980,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "bcf19b75bb8d1e92",
+        "type": "ui-chart",
+        "z": "c0e8cc2e8ce64fe2",
+        "group": "c0009e7b96447c96",
+        "name": "Độ ẩm (%)",
+        "label": "Độ ẩm (%)",
+        "order": 6,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Thời gian",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "%",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "100",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#0E9384"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 12,
+        "height": 6,
+        "className": "",
+        "interpolation": "linear",
+        "x": 980,
+        "y": 220,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "6ca6a1237144d0dc",
+        "type": "inject",
+        "z": "c0e8cc2e8ce64fe2",
+        "name": "Tải lúc khởi động",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 200,
+        "wires": [
+            [
+                "065d106dc423a359"
+            ]
+        ]
+    },
+    {
+        "id": "3d041ab16e55cbff",
+        "type": "inject",
+        "z": "4be624f9bbcdde7b",
+        "name": "Mỗi 1 phút",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "8",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 140,
+        "y": 80,
+        "wires": [
+            [
+                "9a59e7a122010140"
+            ]
+        ]
+    },
+    {
+        "id": "4096e56f7a625e09",
+        "type": "ui-button",
+        "z": "4be624f9bbcdde7b",
+        "group": "d7f9b4204851886c",
+        "name": "Phân tích ngay",
+        "label": "Phân tích ngay",
+        "order": 3,
+        "width": 3,
+        "height": 0,
+        "emulateClick": false,
+        "tooltip": "",
+        "color": "",
+        "bgcolor": "",
+        "className": "",
+        "icon": "",
+        "iconPosition": "left",
+        "payload": "",
+        "payloadType": "str",
+        "topic": "topic",
+        "topicType": "msg",
+        "buttonColor": "",
+        "textColor": "",
+        "iconColor": "",
+        "enableClick": true,
+        "enablePointerdown": false,
+        "pointerdownPayload": "",
+        "pointerdownPayloadType": "str",
+        "enablePointerup": false,
+        "pointerupPayload": "",
+        "pointerupPayloadType": "str",
+        "x": 140,
+        "y": 140,
+        "wires": [
+            [
+                "9a59e7a122010140"
+            ]
+        ]
+    },
+    {
+        "id": "9a59e7a122010140",
+        "type": "function",
+        "z": "4be624f9bbcdde7b",
+        "name": "Lấy 30 phút gần nhất",
+        "func": "const COLLECTION = 'sensor_logs_test';\nmsg.collection = COLLECTION;\nmsg.operation = 'find';\nmsg.payload = [\n    { ts: { $gte: new Date(Date.now() - 30 * 60 * 1000) } },\n    { sort: { ts: 1 }, projection: { _id: 0 } }\n];\nreturn msg;",
+        "outputs": 1,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 360,
+        "y": 110,
+        "wires": [
+            [
+                "4c4bd8212aba2500"
+            ]
+        ]
+    },
+    {
+        "id": "4c4bd8212aba2500",
+        "type": "mongodb4",
+        "z": "4be624f9bbcdde7b",
+        "clientNode": "62d3f76681851fe1",
+        "mode": "collection",
+        "collection": "",
+        "operation": "",
+        "output": "toArray",
+        "maxTimeMS": "0",
+        "handleDocId": false,
+        "name": "find",
+        "x": 560,
+        "y": 110,
+        "wires": [
+            [
+                "8717334c19f950f2"
+            ]
+        ]
+    },
+    {
+        "id": "8717334c19f950f2",
+        "type": "function",
+        "z": "4be624f9bbcdde7b",
+        "name": "Hồi quy + z-score",
+        "func": "// ID 10 – thuật toán tự cài đặt, không dùng thư viện ngoài\n// 1) Hồi quy tuyến tính (bình phương nhỏ nhất) trên 30 phút gần nhất -> dự đoán 10 phút tới\n// 2) z-score: giá trị mới nhất so với trung bình/độ lệch chuẩn trước đó -> phát hiện bất thường\n// 3) Gộp thành mức nguy cơ Thấp / Trung bình / Cao\nconst WARN_MV = 600, DANGER_MV = 1200, TEMP_ALARM = 45, HORIZON_MIN = 10;\nconst docs = Array.isArray(msg.payload) ? msg.payload : [];\nconst pts = (type, field) => docs.filter(d => d.type === type && isFinite(Number(d[field])))\n    .map(d => ({ t: new Date(d.ts).getTime(), v: Number(d[field]) }));\nfunction regress(p) {           // y = a + b*x, x tính bằng phút\n    if (p.length < 5) return null;\n    const t0 = p[0].t, xs = p.map(q => (q.t - t0) / 60000), ys = p.map(q => q.v);\n    const n = xs.length, mx = xs.reduce((s, x) => s + x, 0) / n, my = ys.reduce((s, y) => s + y, 0) / n;\n    let sxy = 0, sxx = 0;\n    for (let i = 0; i < n; i++) { sxy += (xs[i] - mx) * (ys[i] - my); sxx += (xs[i] - mx) ** 2; }\n    const b = sxx ? sxy / sxx : 0, a = my - b * mx;\n    const xLast = xs[n - 1];\n    return { slope: b, predict: a + b * (xLast + HORIZON_MIN), line: [\n        { x: p[0].t, y: a }, { x: p[n - 1].t, y: a + b * xLast },\n        { x: p[n - 1].t + HORIZON_MIN * 60000, y: a + b * (xLast + HORIZON_MIN) }] };\n}\nfunction zscore(p) {            // điểm cuối so với các điểm trước\n    if (p.length < 10) return 0;\n    const prev = p.slice(0, -1).map(q => q.v), last = p[p.length - 1].v;\n    const m = prev.reduce((s, v) => s + v, 0) / prev.length;\n    const sd = Math.sqrt(prev.reduce((s, v) => s + (v - m) ** 2, 0) / prev.length);\n    return sd > 0 ? (last - m) / sd : 0;\n}\nconst smoke = pts('smoke', 'mv'), temp = pts('dht', 't'), hum = pts('dht', 'h');\nif (smoke.length < 5 && temp.length < 5) {\n    return [{ payload: '<b style=\"color:gray\">Chưa đủ dữ liệu</b> (cần ít nhất vài phút dữ liệu gần nhất)' },\n            { payload: 'Thiết bị cần gửi dữ liệu và tab Cloud cần đang ghi vào MongoDB.' }, { payload: [] }, { payload: [] }];\n}\nconst rs = regress(smoke), rt = regress(temp);\nconst zs = zscore(smoke), zt = zscore(temp), zh = zscore(hum);\nlet score = 0; const reasons = [];\nconst lastSmoke = smoke.length ? Math.round(smoke[smoke.length - 1].v) : 0;\nif (lastSmoke >= DANGER_MV) { score += 3; reasons.push(`Khói hiện tại ${lastSmoke} mV, vượt ngưỡng nguy hiểm.`); }\nelse if (lastSmoke >= WARN_MV) { score += 1; reasons.push(`Khói hiện tại ${lastSmoke} mV, ở mức cảnh báo.`); }\nif (rs && rs.predict >= DANGER_MV) { score += 2; reasons.push(`Dự đoán 10 phút tới khói khoảng ${Math.round(rs.predict)} mV (vượt ${DANGER_MV}).`); }\nelse if (rs && rs.predict >= WARN_MV) { score += 1; reasons.push(`Dự đoán 10 phút tới khói khoảng ${Math.round(rs.predict)} mV.`); }\nif (rt && rt.predict >= TEMP_ALARM) { score += 2; reasons.push(`Dự đoán nhiệt độ khoảng ${rt.predict.toFixed(1)} °C sau 10 phút.`); }\nif (zs > 3) { score += 1; reasons.push(`Khói tăng bất thường (z = ${zs.toFixed(1)}).`); }\nif (zt > 3) { score += 1; reasons.push(`Nhiệt độ tăng bất thường (z = ${zt.toFixed(1)}).`); }\nif (zh < -3 && zt > 1) { score += 1; reasons.push('Độ ẩm giảm nhanh bất thường trong khi nhiệt độ tăng.'); }\nconst level = score >= 3 ? ['Cao', 'red'] : score >= 1 ? ['Trung bình', 'orange'] : ['Thấp', 'green'];\nif (!reasons.length) reasons.push('Các chỉ số ổn định, không có xu hướng tăng bất thường.');\nif (rs) reasons.push(`Khói: xu hướng ${rs.slope >= 0 ? '+' : ''}${rs.slope.toFixed(1)} mV/phút.`);\nif (rt) reasons.push(`Nhiệt độ: xu hướng ${rt.slope >= 0 ? '+' : ''}${rt.slope.toFixed(2)} °C/phút.`);\nreasons.push('Cập nhật lúc ' + new Date().toLocaleTimeString('vi-VN') + '.');\nconst toSeries = (p, name) => p.map(q => ({ x: q.t, y: q.v, series: name }));\nconst predSeries = (r) => r ? r.line.map(q => ({ x: q.x, y: Math.round(q.y * 10) / 10, series: 'Dự đoán' })) : [];\nreturn [\n    { payload: `<b style=\"color:${level[1]};font-size:1.3em\">Nguy cơ cháy: ${level[0]}</b>` },\n    { payload: reasons.join('<br>') },\n    { payload: toSeries(smoke, 'Thực tế').concat(predSeries(rs)) },\n    { payload: toSeries(temp, 'Thực tế').concat(predSeries(rt)) },\n];",
+        "outputs": 4,
+        "timeout": 0,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 780,
+        "y": 110,
+        "wires": [
+            [
+                "f00f1bdd0ee7a149"
+            ],
+            [
+                "ac9d77cbc966dd60"
+            ],
+            [
+                "9f9e68407947417b"
+            ],
+            [
+                "c0afdc79f9814453"
+            ]
+        ]
+    },
+    {
+        "id": "f00f1bdd0ee7a149",
+        "type": "ui-text",
+        "z": "4be624f9bbcdde7b",
+        "group": "d7f9b4204851886c",
+        "order": 1,
+        "width": 12,
+        "height": 0,
+        "name": "Mức nguy cơ",
+        "label": "Mức nguy cơ",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1020,
+        "y": 60,
+        "wires": []
+    },
+    {
+        "id": "ac9d77cbc966dd60",
+        "type": "ui-text",
+        "z": "4be624f9bbcdde7b",
+        "group": "d7f9b4204851886c",
+        "order": 2,
+        "width": 12,
+        "height": 0,
+        "name": "Lý do",
+        "label": "Lý do",
+        "format": "{{msg.payload}}",
+        "layout": "row-left",
+        "style": false,
+        "font": "",
+        "fontSize": 16,
+        "color": "#717171",
+        "wrapText": true,
+        "className": "",
+        "value": "payload",
+        "valueType": "msg",
+        "x": 1010,
+        "y": 100,
+        "wires": []
+    },
+    {
+        "id": "9f9e68407947417b",
+        "type": "ui-chart",
+        "z": "4be624f9bbcdde7b",
+        "group": "37023fdf8b179162",
+        "name": "Khói (mV): thực tế và dự đoán 10 phút",
+        "label": "Khói (mV): thực tế và dự đoán 10 phút",
+        "order": 1,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Thời gian",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "mV",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "0",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#344054",
+            "#1D4ED8"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 6,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1040,
+        "y": 140,
+        "wires": [
+            []
+        ]
+    },
+    {
+        "id": "c0afdc79f9814453",
+        "type": "ui-chart",
+        "z": "4be624f9bbcdde7b",
+        "group": "37023fdf8b179162",
+        "name": "Nhiệt độ (°C): thực tế và dự đoán 10 phút",
+        "label": "Nhiệt độ (°C): thực tế và dự đoán 10 phút",
+        "order": 2,
+        "chartType": "line",
+        "category": "series",
+        "categoryType": "property",
+        "xAxisLabel": "Thời gian",
+        "xAxisProperty": "x",
+        "xAxisPropertyType": "property",
+        "xAxisType": "time",
+        "xAxisFormat": "",
+        "xAxisFormatType": "auto",
+        "xmin": "",
+        "xmax": "",
+        "yAxisLabel": "°C",
+        "yAxisProperty": "y",
+        "yAxisPropertyType": "property",
+        "ymin": "",
+        "ymax": "",
+        "bins": 10,
+        "action": "replace",
+        "stackSeries": false,
+        "pointShape": "false",
+        "pointRadius": 2,
+        "showLegend": true,
+        "removeOlder": 1,
+        "removeOlderUnit": "3600",
+        "removeOlderPoints": "",
+        "colors": [
+            "#344054",
+            "#DC6803"
+        ],
+        "textColor": [
+            "#666666"
+        ],
+        "textColorDefault": true,
+        "gridColor": [
+            "#e5e5e5"
+        ],
+        "gridColorDefault": true,
+        "width": 6,
+        "height": 6,
+        "className": "",
+        "interpolation": "linear",
+        "x": 1040,
+        "y": 180,
+        "wires": [
+            []
+        ]
     }
 ]

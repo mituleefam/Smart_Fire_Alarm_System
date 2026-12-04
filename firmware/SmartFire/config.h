@@ -22,24 +22,18 @@ const int WARN_MV = 600;
 const int DANGER_MV = 1200;
 const int HYST_MV = 50;  // vùng trễ, tránh nhảy trạng thái liên tục quanh ngưỡng
 
+// ---- Bảo: cảm biến lửa → còi (ID 3), chạy ngay trên ESP32, không cần mạng ----
+const int PIN_FLAME = 27;                     // chân DO của LM393: LOW = thấy lửa
+const int PIN_BUZZER = 25;                    // còi active: HIGH = kêu
+const unsigned long FLAME_HOLD_MS = 2000;     // hết lửa 2 giây mới tắt còi (tránh kêu ngắt quãng)
+
 // ---- Bảo: relay bơm (ID 2) và servo cửa (ID 5) ----
 const int PIN_RELAY = 26;
 const bool RELAY_ACTIVE_HIGH = true;          // jumper relay ở H: HIGH = đóng. Đặt false nếu để jumper ở L
 const unsigned long PUMP_MAX_ON_MS = 30000;   // an toàn: bơm tự tắt sau 30 s, tránh chạy khô
 
+// Servo SG90 180°: điều khiển theo góc, tự giữ góc
 const int PIN_SERVO = 13;
-
-// Loại servo: true = SG90 360° (quay liên tục, chỉ điều khiển tốc độ/chiều)
-//             false = SG90 180° (điều khiển theo góc)
-const bool SERVO_CONTINUOUS = true;
-
-// -- Dùng khi SERVO_CONTINUOUS = false (servo 180°) --
-const int DOOR_CLOSED_DEG = 0;                // góc khi đóng cửa
+const int DOOR_CLOSED_DEG = 0;                // góc khi đóng cửa (dò bằng firmware/tests/servo_test)
 const int DOOR_OPEN_DEG = 90;                 // góc khi mở cửa (chỉnh theo mô hình)
-
-// -- Dùng khi SERVO_CONTINUOUS = true (servo 360°): mở/đóng = quay một khoảng thời gian --
-// Dò bằng firmware/tests/servo360_test rồi điền vào đây.
-const int SERVO_STOP_US = 1500;               // độ rộng xung (µs) làm servo đứng yên
-const int SERVO_RUN_DELTA_US = 300;           // lệch khỏi điểm dừng khi quay: lớn = nhanh
-const int SERVO_OPEN_DIR = 1;                 // 1 hoặc -1: đổi dấu nếu mở cửa quay sai chiều
-const unsigned long DOOR_MOVE_MS = 400;       // thời gian quay để đi từ đóng sang mở (và ngược lại)
+const unsigned long DOOR_STEP_MS = 10;        // quay từ từ: mỗi 10 ms đi 1°, cửa không bị giật mạnh

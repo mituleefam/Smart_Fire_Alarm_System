@@ -1,6 +1,6 @@
 // actuators.cpp – Bảo
 // Luồng (2) ID 2: Web → Node-RED → MQTT cmd/pump → ESP32 → relay → bơm → ack
-// Luồng ID 5:     Web → Node-RED → MQTT cmd/door → ESP32 → servo → ack
+// Luồng ID 5:     Web → Node-RED → MQTT cmd/door → ESP32 → servo SG90 180° → ack
 // Cần thư viện "ESP32Servo" (Kevin Harrington) trong Library Manager.
 #include <Arduino.h>
 #include <ESP32Servo.h>
@@ -11,11 +11,11 @@
 static Servo doorServo;
 static bool pumpOn = false;
 static unsigned long pumpOnSinceMs = 0;
-static bool doorOpen = false;
-// Servo 360°: đang quay để mở/đóng, dừng khi hết DOOR_MOVE_MS (không dùng delay)
-static bool doorMoving = false;
-static bool doorTarget = false;
-static unsigned long doorMoveStartMs = 0;
+
+static bool doorOpen = false;        // trạng thái cửa đã báo lên web
+static int doorAngle = DOOR_CLOSED_DEG;   // góc servo hiện tại
+static int doorTargetAngle = DOOR_CLOSED_DEG;
+static unsigned long lastStepMs = 0;
 
 // Lấy giá trị của khóa "state" trong JSON nhỏ, vd {"state":"ON"} → so với "ON".
 // Không dùng thư viện JSON vì payload chỉ có 1 khóa, cố định.
@@ -38,6 +38,7 @@ static void publishAck(const char* dev, const char* state) {
   netPublish(TOPIC_ACK, buf);  // mất mạng thì bỏ qua, lần kết nối sau sẽ báo lại
 }
 
+// ---------- Bơm (relay) ----------
 static void relayWrite(bool on) {
   digitalWrite(PIN_RELAY, (on == RELAY_ACTIVE_HIGH) ? HIGH : LOW);
 }
@@ -50,42 +51,32 @@ static void setPump(bool on) {
   publishAck("pump", on ? "ON" : "OFF");
 }
 
+// ---------- Cửa (servo 180°) ----------
+// Không quay thẳng 1 phát mà đi từng 1° trong actuatorsLoop() để cửa mở êm,
+// servo không kéo dòng đột ngột (tránh sụt áp làm ESP32 reset).
 static void setDoor(bool open) {
-  if (!SERVO_CONTINUOUS) {
-    // Servo 180°: đi thẳng tới góc và tự giữ góc
-    doorOpen = open;
-    doorServo.write(open ? DOOR_OPEN_DEG : DOOR_CLOSED_DEG);
-    Serial.println(open ? "Cua: MO" : "Cua: DONG");
-    publishAck("door", open ? "OPEN" : "CLOSED");
-    return;
-  }
-  // Servo 360°: không biết góc, chỉ quay theo chiều trong một khoảng thời gian
-  if (doorMoving) {
-    Serial.println("Cua dang quay, bo qua lenh moi");
-    return;
-  }
-  if (open == doorOpen) {
-    // Đã ở đúng trạng thái: không quay thêm, tránh vặn quá đà
-    publishAck("door", open ? "OPEN" : "CLOSED");
-    return;
-  }
-  int dir = open ? SERVO_OPEN_DIR : -SERVO_OPEN_DIR;
-  doorServo.writeMicroseconds(SERVO_STOP_US + dir * SERVO_RUN_DELTA_US);
-  doorMoving = true;
-  doorTarget = open;
-  doorMoveStartMs = millis();
+  doorTargetAngle = open ? DOOR_OPEN_DEG : DOOR_CLOSED_DEG;
   Serial.println(open ? "Cua: dang mo..." : "Cua: dang dong...");
+  if (doorAngle == doorTargetAngle) {  // đã ở đúng vị trí
+    doorOpen = open;
+    publishAck("door", open ? "OPEN" : "CLOSED");
+  }
 }
 
-static void stopDoorIfDone() {
-  if (!doorMoving || millis() - doorMoveStartMs < DOOR_MOVE_MS) return;
-  doorServo.writeMicroseconds(SERVO_STOP_US);
-  doorMoving = false;
-  doorOpen = doorTarget;
-  Serial.println(doorOpen ? "Cua: MO" : "Cua: DONG");
-  publishAck("door", doorOpen ? "OPEN" : "CLOSED");  // ack khi đã quay xong
+static void stepDoor() {
+  if (doorAngle == doorTargetAngle) return;
+  if (millis() - lastStepMs < DOOR_STEP_MS) return;
+  lastStepMs = millis();
+  doorAngle += (doorTargetAngle > doorAngle) ? 1 : -1;
+  doorServo.write(doorAngle);
+  if (doorAngle == doorTargetAngle) {  // tới nơi mới báo ack
+    doorOpen = (doorTargetAngle == DOOR_OPEN_DEG);
+    Serial.println(doorOpen ? "Cua: MO" : "Cua: DONG");
+    publishAck("door", doorOpen ? "OPEN" : "CLOSED");
+  }
 }
 
+// ---------- API ----------
 void actuatorsSetup() {
   // Relay tắt ngay khi khởi động, bơm không tự chạy lúc cắm điện
   pinMode(PIN_RELAY, OUTPUT);
@@ -94,17 +85,11 @@ void actuatorsSetup() {
   // SG90: xung 50 Hz, độ rộng 500–2400 µs ứng với 0–180°
   doorServo.setPeriodHertz(50);
   doorServo.attach(PIN_SERVO, 500, 2400);
-  if (SERVO_CONTINUOUS) {
-    // Servo 360° không biết vị trí: đứng yên, coi như cửa đang ĐÓNG.
-    // Trước khi cắm điện, đặt cánh cửa ở vị trí đóng.
-    doorServo.writeMicroseconds(SERVO_STOP_US);
-  } else {
-    doorServo.write(DOOR_CLOSED_DEG);
-  }
+  doorServo.write(DOOR_CLOSED_DEG);  // khởi động: cửa về vị trí đóng
 }
 
 void actuatorsLoop() {
-  stopDoorIfDone();
+  stepDoor();
 
   // An toàn: bơm không được chạy quá PUMP_MAX_ON_MS dù không có lệnh tắt
   if (pumpOn && millis() - pumpOnSinceMs > PUMP_MAX_ON_MS) {
