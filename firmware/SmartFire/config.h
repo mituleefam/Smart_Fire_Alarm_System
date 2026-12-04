@@ -13,7 +13,7 @@
 const int PIN_MQ2 = 34;
 const int PIN_DHT = 33;
 
-const unsigned long SENSOR_PERIOD_MS = 5000;  // chu kỳ gửi
+const unsigned long SENSOR_PERIOD_MS = 2000;  // chu kỳ gửi; 2 s là mức nhỏ nhất DHT11 đọc được giá trị mới
 const unsigned long WARMUP_MS = 60000;        // thời gian nung nóng sau khi bật
 
 // Ngưỡng đã hiệu chuẩn, đơn vị mV:
