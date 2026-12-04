@@ -16,11 +16,13 @@ const int PIN_DHT = 33;
 const unsigned long SENSOR_PERIOD_MS = 5000;  // chu kỳ gửi
 const unsigned long WARMUP_MS = 60000;        // thời gian nung nóng sau khi bật
 
-// Ngưỡng TẠM, đơn vị mV tại chân 34 (không khí sạch đo được khoảng 140-155 mV).
-// THAY bằng số đo ở Giai đoạn 2.
-const int WARN_MV = 600;
-const int DANGER_MV = 1200;
-const int HYST_MV = 50;  // vùng trễ, tránh nhảy trạng thái liên tục quanh ngưỡng
+// Ngưỡng đã hiệu chuẩn, đơn vị mV:
+//   không khí sạch ~142 mV; xả gas bật lửa sát cảm biến ~560-605 mV.
+// WARN ~2 lần nền; DANGER thấp hơn đỉnh gas bật lửa ~110 mV để chắc chắn kích hoạt khi demo.
+// PHẢI trùng WARN_MV / DANGER_MV trong node "Hồi quy + z-score" và vạch màu đồng hồ Khói ở Node-RED.
+const int WARN_MV = 300;
+const int DANGER_MV = 450;
+const int HYST_MV = 30;  // vùng trễ, tránh nhảy trạng thái liên tục quanh ngưỡng
 
 // ---- Bảo: cảm biến lửa → còi (ID 3), chạy ngay trên ESP32, không cần mạng ----
 const int PIN_FLAME = 27;                     // chân DO của LM393: LOW = thấy lửa
