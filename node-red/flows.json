@@ -1419,7 +1419,7 @@
     {
         "id": "c0009e7b96447c96",
         "type": "ui-group",
-        "name": "Lịch sử dữ liệu (ID 7)",
+        "name": "Lịch sử dữ liệu",
         "page": "c89ec50341343541",
         "width": 12,
         "height": 1,
@@ -1435,7 +1435,7 @@
     {
         "id": "d7f9b4204851886c",
         "type": "ui-group",
-        "name": "Mức nguy cơ cháy (ID 10)",
+        "name": "Mức nguy cơ cháy",
         "page": "49144f9b9605e76d",
         "width": 12,
         "height": 1,
@@ -2032,6 +2032,40 @@
         ]
     },
     {
+        "id": "b52c8e07d1a94f36",
+        "type": "ui-switch",
+        "z": "c0e8cc2e8ce64fe2",
+        "name": "Xem lại dữ liệu cũ (demo)",
+        "label": "Xem lại dữ liệu cũ (demo)",
+        "group": "c0009e7b96447c96",
+        "order": 7,
+        "width": 3,
+        "height": 0,
+        "passthru": false,
+        "decouple": false,
+        "topic": "demo",
+        "topicType": "str",
+        "style": "",
+        "className": "",
+        "layout": "row-spread",
+        "clickableArea": "switch",
+        "onvalue": "true",
+        "onvalueType": "bool",
+        "onicon": "",
+        "oncolor": "",
+        "offvalue": "false",
+        "offvalueType": "bool",
+        "officon": "",
+        "offcolor": "",
+        "x": 150,
+        "y": 260,
+        "wires": [
+            [
+                "065d106dc423a359"
+            ]
+        ]
+    },
+    {
         "id": "fbdf55a40a1052bf",
         "type": "ui-text",
         "z": "c0e8cc2e8ce64fe2",
@@ -2060,7 +2094,7 @@
         "type": "function",
         "z": "c0e8cc2e8ce64fe2",
         "name": "Tạo truy vấn",
-        "func": "// Lấy dữ liệu trong khoảng thời gian đã chọn từ MongoDB Atlas\nconst COLLECTION = 'sensor_logs_test';   // collection tab Cloud đang ghi\nif (msg.topic === 'range') flow.set('hours', Number(msg.payload) || 1);\nconst hours = flow.get('hours') || 1;\nmsg.collection = COLLECTION;\nmsg.operation = 'find';\nmsg.payload = [\n    { ts: { $gte: new Date(Date.now() - hours * 3600 * 1000) } },\n    { sort: { ts: 1 }, projection: { _id: 0 } }\n];\nmsg.hours = hours;\nreturn msg;",
+        "func": "// Lấy dữ liệu trong khoảng thời gian đã chọn từ MongoDB Atlas\nconst COLLECTION = 'sensor_logs_test';   // collection tab Cloud đang ghi\nif (msg.topic === 'range') flow.set('hours', Number(msg.payload) || 1);\nif (msg.topic === 'demo') flow.set('demo', msg.payload === true);\nconst hours = flow.get('hours') || 1;\nmsg.collection = COLLECTION;\nmsg.operation = 'find';\nif (flow.get('demo')) {\n    // Chế độ xem lại: lấy các bản ghi mới nhất (tối đa 5000), không quan tâm thời gian\n    msg.demo = true;\n    msg.payload = [{}, { sort: { ts: -1 }, limit: 5000, projection: { _id: 0 } }];\n} else {\n    msg.payload = [\n        { ts: { $gte: new Date(Date.now() - hours * 3600 * 1000) } },\n        { sort: { ts: 1 }, projection: { _id: 0 } }\n    ];\n}\nmsg.hours = hours;\nreturn msg;",
         "outputs": 1,
         "timeout": 0,
         "noerr": 0,
@@ -2100,7 +2134,7 @@
         "type": "function",
         "z": "c0e8cc2e8ce64fe2",
         "name": "Tách 3 biểu đồ",
-        "func": "// Gom điểm theo khoảng (tối đa ~240 điểm mỗi đường) để biểu đồ không nặng\nconst docs = Array.isArray(msg.payload) ? msg.payload : [];\nconst hours = msg.hours || 1;\nconst bucketMs = Math.max(5000, Math.round(hours * 3600 * 1000 / 240));\nfunction series(list, field, name) {\n    const buckets = new Map();\n    for (const d of list) {\n        const v = Number(d[field]);\n        if (!isFinite(v)) continue;\n        const t = new Date(d.ts).getTime();\n        const k = Math.floor(t / bucketMs) * bucketMs;\n        const b = buckets.get(k) || { sum: 0, n: 0 };\n        b.sum += v; b.n++;\n        buckets.set(k, b);\n    }\n    return [...buckets.entries()].sort((a, b) => a[0] - b[0])\n        .map(([x, b]) => ({ x: x, y: Math.round(b.sum / b.n * 10) / 10, series: name }));\n}\nconst smoke = docs.filter(d => d.type === 'smoke');\nconst dht = docs.filter(d => d.type === 'dht');\nconst now = new Date().toLocaleTimeString('vi-VN');\nreturn [\n    { payload: series(smoke, 'mv', 'Khói (mV)') },\n    { payload: series(dht, 't', 'Nhiệt độ (°C)') },\n    { payload: series(dht, 'h', 'Độ ẩm (%)') },\n    { payload: `${hours} giờ qua: ${smoke.length} bản ghi khói, ${dht.length} bản ghi nhiệt/ẩm · tải lúc ${now}` }\n];",
+        "func": "// Gom điểm theo khoảng (tối đa ~240 điểm mỗi đường) để biểu đồ không nặng\nif (msg.demo && Array.isArray(msg.payload)) {   // chế độ xem lại: dồn thời gian về hiện tại\n    const list = msg.payload.slice().reverse();   // xếp từ cũ đến mới\n    // các mốc liền nhau, gói trong 50 phút vì biểu đồ chỉ giữ dữ liệu 1 giờ gần nhất\n    const STEP = Math.min(10000, Math.floor(50 * 60 * 1000 / Math.max(list.length, 1)));\n    const now = Date.now();\n    list.forEach((d, i) => d.ts = new Date(now - (list.length - 1 - i) * STEP));\n    msg.payload = list;\n    msg.hours = 1;\n}\nconst docs = Array.isArray(msg.payload) ? msg.payload : [];\nconst hours = msg.hours || 1;\nconst bucketMs = Math.max(5000, Math.round(hours * 3600 * 1000 / 240));\nfunction series(list, field, name) {\n    const buckets = new Map();\n    for (const d of list) {\n        const v = Number(d[field]);\n        if (!isFinite(v)) continue;\n        const t = new Date(d.ts).getTime();\n        const k = Math.floor(t / bucketMs) * bucketMs;\n        const b = buckets.get(k) || { sum: 0, n: 0 };\n        b.sum += v; b.n++;\n        buckets.set(k, b);\n    }\n    return [...buckets.entries()].sort((a, b) => a[0] - b[0])\n        .map(([x, b]) => ({ x: x, y: Math.round(b.sum / b.n * 10) / 10, series: name }));\n}\nconst smoke = docs.filter(d => d.type === 'smoke');\nconst dht = docs.filter(d => d.type === 'dht');\nconst now = new Date().toLocaleTimeString('vi-VN');\nreturn [\n    { payload: series(smoke, 'mv', 'Khói (mV)') },\n    { payload: series(dht, 't', 'Nhiệt độ (°C)') },\n    { payload: series(dht, 'h', 'Độ ẩm (%)') },\n    { payload: `${msg.demo ? 'Demo (thời gian đã dồn)' : hours + ' giờ qua'}: ${smoke.length} bản ghi khói, ${dht.length} bản ghi nhiệt/ẩm · tải lúc ${now}` }\n];",
         "outputs": 4,
         "timeout": 0,
         "noerr": 0,
