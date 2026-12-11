@@ -18,8 +18,6 @@ void netOnCommand(NetCommandHandler handler) { commandHandler = handler; }
 void netOnConnect(NetConnectHandler handler) { connectHandler = handler; }
 
 // PubSubClient gọi hàm này khi có tin ở topic đã subscribe.
-// topic và payload trỏ vào buffer nội bộ của PubSubClient, sẽ bị ghi đè nếu
-// trong lúc xử lý lại publish (gửi ack), nên chép cả hai ra trước.
 static void onMqttMessage(char* topic, byte* payload, unsigned int length) {
   char topicBuf[64];
   strncpy(topicBuf, topic, sizeof(topicBuf) - 1);
@@ -71,7 +69,7 @@ void netLoop() {
   if (!mqtt.connected()) {
     if (now - lastMqttTryMs > 5000) {
       lastMqttTryMs = now;
-      tryConnectMqtt();  // có thể chặn vài giây: xem lưu ý cho Bảo ở mục A3
+      tryConnectMqtt();  // có thể chặn vài giây
     }
     return;
   }

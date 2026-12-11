@@ -1,4 +1,4 @@
-// actuators.h – Bảo: relay bơm (ID 2) và servo cửa thoát hiểm (ID 5)
+// actuators.h
 #pragma once
 void actuatorsSetup();
 void actuatorsLoop();

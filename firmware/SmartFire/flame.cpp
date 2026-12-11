@@ -1,6 +1,3 @@
-// flame.cpp – Bảo
-// Luồng ID 3: Cảm biến lửa LM393 → ESP32 → còi buzzer.
-// Không đi qua mạng: mất WiFi/MQTT còi vẫn kêu.
 // Chạy trong một task FreeRTOS riêng (ESP32 có 2 nhân), nên khi loop() đang bận
 // kết nối lại MQTT (có thể chặn vài giây) thì việc kiểm tra lửa vẫn chạy đều mỗi 20 ms.
 #include <Arduino.h>

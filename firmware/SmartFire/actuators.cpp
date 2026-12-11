@@ -1,6 +1,3 @@
-// actuators.cpp – Bảo
-// Luồng (2) ID 2: Web → Node-RED → MQTT cmd/pump → ESP32 → relay → bơm → ack
-// Luồng ID 5:     Web → Node-RED → MQTT cmd/door → ESP32 → servo SG90 180° → ack
 // Cần thư viện "ESP32Servo" (Kevin Harrington) trong Library Manager.
 #include <Arduino.h>
 #include <ESP32Servo.h>
@@ -18,7 +15,6 @@ static int doorTargetAngle = DOOR_CLOSED_DEG;
 static unsigned long lastStepMs = 0;
 
 // Lấy giá trị của khóa "state" trong JSON nhỏ, vd {"state":"ON"} → so với "ON".
-// Không dùng thư viện JSON vì payload chỉ có 1 khóa, cố định.
 static bool stateIs(const char* payload, const char* value) {
   const char* p = strstr(payload, "\"state\"");
   if (!p) return false;
